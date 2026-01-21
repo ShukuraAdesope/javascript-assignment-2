@@ -1,0 +1,182 @@
+/* Global Styles */
+:root {
+    --primary-color: #007BFF;
+    --primary-hover: #0056b3;
+    --background-light: #f8d3e3; /* Light pink background color */
+    --favorites-background: #f8d3e3; /* Light pink for favorites section */
+    --text-dark: #333;
+    --text-light: #666;
+    --white: #ffffff;
+    --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.3);
+    --transition-fast: 0.2s ease-in-out;
+    --transition-slow: 0.3s ease;
+    --border-radius: 10px;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-light);
+    margin: 0;
+    padding: 20px;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+p {
+    font-size: 1.1em;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 0 10px;
+}
+
+.thumbnail {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-medium);
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.thumbnail:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Lightbox */
+#lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: var(--border-radius);
+}
+
+/* Buttons */
+button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color var(--transition-slow);
+}
+
+button:hover,
+button:focus {
+    background-color: var(--primary-hover);
+    outline: none;
+}
+
+/* Favorites Section */
+#favorites {
+    margin-top: 30px;
+    background-color: var(--favorites-background); /* Set background color */
+    padding: 20px; /* Add some padding for better appearance */
+    border-radius: var(--border-radius); /* Optional: add rounded corners */
+}
+
+.favorite-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 10px;
+    background-color: var(--white);
+    border-radius: 5px;
+    box-shadow: var(--shadow-light);
+}
+
+.favorite-item img {
+    height: 50px;
+    width: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Slideshow Styles */
+.slideshow-container {
+    position: relative;
+    max-width: 100%;
+    margin: auto;
+}
+
+.slides {
+    display: none;
+}
+
+.slides img {
+    max-width: 80%; /* Adjusted width */
+    max-height: 60vh; /* Set maximum height */
+    border-radius: var(--border-radius);
+    object-fit: contain; /* Maintain aspect ratio */
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.caption {
+    color: #000000; /* Changed to black */
+    font-size: 15px;
+    padding: 8px 12px;
+    text-align: center;
+}
