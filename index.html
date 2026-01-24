@@ -1,167 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photo Viewer</title>
-    <link rel="stylesheet" href="assignment2.css">
-    <style>
-        /* Slideshow Styles */
-        .slideshow-container {
-            position: relative;
-            max-width: 100%;
-            margin: auto;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuks Gallery</title>
 
-        .slides {
-            display: none;
-        }
+  <!-- CSS -->
+  <link rel="stylesheet" href="assignment2.css" />
 
-        .slides img {
-            max-width: 90%; /* Increased width */
-            max-height: 70vh; /* Increased maximum height */
-            border-radius: var(--border-radius);
-            object-fit: contain; /* Maintain aspect ratio */
-        }
+  <style>
+    .slideshow-container {
+      position: relative;
+      max-width: 100%;
+      margin: auto;
+      text-align: center;
+    }
 
-        .prev, .next {
-            cursor: pointer;
-            position: absolute;
-            top: 50%;
-            width: auto;
-            padding: 16px;
-            color: white;
-            font-weight: bold;
-            font-size: 18px;
-            transition: 0.6s ease;
-            border-radius: 0 3px 3px 0;
-            user-select: none;
-        }
+    .slides {
+      display: none;
+    }
 
-        .next {
-            right: 0;
-            border-radius: 3px 0 0 3px;
-        }
+    .slides img {
+      max-width: 90%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
 
-        .prev:hover, .next:hover {
-            background-color: rgba(0, 0, 0, 0.8);
-        }
+    .prev,
+    .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 16px;
+      color: white;
+      font-size: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 50%;
+      user-select: none;
+    }
 
-        .caption {
-            color: #000000; /* Changed to black */
-            font-size: 15px;
-            padding: 8px 12px;
-            text-align: center;
-        }
-    </style>
+    .next {
+      right: 20px;
+    }
+
+    .prev {
+      left: 20px;
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 40px auto;
+      max-width: 900px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
 </head>
+
 <body>
-    <header>
-        <h1>Shuks Gallery</h1>
-    </header>
-    
-    <main>
-        <!-- Slideshow Section -->
-        <div class="slideshow-container">
-            <div class="slides">
-                <img src="images/image1.jpg" alt="Image 1">
-                <div class="caption">Image 1</div>
-            </div>
-            <div class="slides">
-                <img src="images/image2.jpg" alt="Image 2">
-                <div class="caption">Image 2</div>
-            </div>
-            <div class="slides">
-                <img src="images/image3.jpg" alt="Image 3">
-                <div class="caption">Image 3</div>
-            </div>
-            <div class="slides">
-                <img src="images/image4.jpg" alt="Image 4">
-                <div class="caption">Image 4</div>
-            </div>
-            <div class="slides">
-                <img src="images/image5.jpg" alt="Image 5">
-                <div class="caption">Image 5</div>
-            </div>
-            <div class="slides">
-                <img src="images/image6.jpg" alt="Image 6">
-                <div class="caption">Image 6</div>
-            </div>
-            <div class="slides">
-                <img src="images/image7.jpg" alt="Image 7">
-                <div class="caption">Image 7</div>
-            </div>
-            <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
-            <a class="next" onclick="changeSlide(1)">&#10095;</a>
-        </div>
+  <header>
+    <h1>Shuks Gallery</h1>
+  </header>
 
-        
-        <div id="lightbox" style="display:none;">
-            <span id="close">&times;</span>
-            <img id="lightboxImage" src="" alt="Zoomed Image">
-            <button id="favoriteButton">Add to Favorites</button>
-            <button id="backToGalleryButton">Back to Gallery</button>
-            <button id="cancelButton">Cancel</button>
-        </div>
+  <main>
+    <!-- SLIDESHOW -->
+    <div class="slideshow-container">
+      <div class="slides">
+        <img src="image1.jpg" alt="Image 1" />
+        <div class="caption">Image 1</div>
+      </div>
+      <div class="slides">
+        <img src="image2.jpg" alt="Image 2" />
+        <div class="caption">Image 2</div>
+      </div>
+      <div class="slides">
+        <img src="image3.jpg" alt="Image 3" />
+        <div class="caption">Image 3</div>
+      </div>
+      <div class="slides">
+        <img src="image4.jpg" alt="Image 4" />
+        <div class="caption">Image 4</div>
+      </div>
+      <div class="slides">
+        <img src="image5.jpg" alt="Image 5" />
+        <div class="caption">Image 5</div>
+      </div>
+      <div class="slides">
+        <img src="image6.jpg" alt="Image 6" />
+        <div class="caption">Image 6</div>
+      </div>
+      <div class="slides">
+        <img src="image7.jpg" alt="Image 7" />
+        <div class="caption">Image 7</div>
+      </div>
 
-        <div class="gallery">
-            <img src="images/image1.jpg" alt="Image 1" class="thumbnail">
-            <img src="images/image2.jpg" alt="Image 2" class="thumbnail">
-            <img src="images/image3.jpg" alt="Image 3" class="thumbnail">
-            <img src="images/image4.jpg" alt="Image 4" class="thumbnail">
-            <img src="images/image5.jpg" alt="Image 5" class="thumbnail">
-            <img src="images/image6.jpg" alt="Image 6" class="thumbnail">
-            <img src="images/image7.jpg" alt="Image 7" class="thumbnail">
-        </div>
+      <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+      <a class="next" onclick="changeSlide(1)">&#10095;</a>
+    </div>
 
-        <div id="favorites" style="text-align: center;">
-            <h1>Favorites</h1>
-            <div id="favoriteList"></div>
-        </div>
+    <!-- GALLERY -->
+    <div class="gallery">
+      <img src="image1.jpg" alt="Image 1" />
+      <img src="image2.jpg" alt="Image 2" />
+      <img src="image3.jpg" alt="Image 3" />
+      <img src="image4.jpg" alt="Image 4" />
+      <img src="image5.jpg" alt="Image 5" />
+      <img src="image6.jpg" alt="Image 6" />
+      <img src="image7.jpg" alt="Image 7" />
+    </div>
 
+    <!-- AUDIO -->
+    <audio
+      src="kurban-islamic-music-background-336564.mp3"
+      controls
+      autoplay
+      loop
+    ></audio>
 
-        <audio id="backgroundAudio" src="kurban-islamic-music-background-336564.mp3" preload="auto"></audio>
+    <p style="text-align: center;">© 2025 Shukura Adesope</p>
+  </main>
 
-        <script src="assignment2.js"></script>
-        <p style="text-align: center;">&copy; 2025 Shukura Adesope</p>
-        <script>
-            // JavaScript to handle the cancel button action
-            document.getElementById('cancelButton').addEventListener('click', function() {
-                document.getElementById('lightbox').style.display = 'none'; // Close the lightbox
-            });
+  <!-- JAVASCRIPT -->
+  <script>
+    let slideIndex = 0;
+    showSlides();
 
-            // Slideshow functionality
-            let slideIndex = 0;
-            showSlides();
+    function showSlides() {
+      let slides = document.getElementsByClassName("slides");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 2500);
+    }
 
-            function showSlides() {
-                let i;
-                let slides = document.getElementsByClassName("slides");
-                for (i = 0; i < slides.length; i++) {
-                    slides[i].style.display = "none";  
-                }
-                slideIndex++;
-                if (slideIndex > slides.length) {slideIndex = 1}    
-                slides[slideIndex - 1].style.display = "block";  
-                setTimeout(showSlides, 2000); // Change image every 2 seconds
-            }
+    function changeSlide(n) {
+      slideIndex += n;
+      let slides = document.getElementsByClassName("slides");
+      if (slideIndex > slides.length) slideIndex = 1;
+      if (slideIndex < 1) slideIndex = slides.length;
 
-            function changeSlide(n) {
-                slideIndex += n;
-                if (slideIndex > slides.length) {slideIndex = 1}
-                if (slideIndex < 1) {slideIndex = slides.length}
-                showSlidesManually();
-            }
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slides[slideIndex - 1].style.display = "block";
+    }
+  </script>
 
-            function showSlidesManually() {
-                let i;
-                let slides = document.getElementsByClassName("slides");
-                for (i = 0; i < slides.length; i++) {
-                    slides[i].style.display = "none";  
-                }
-                slides[slideIndex - 1].style.display = "block";  
-            }
-        </script>
-    </main>
+  <script src="assignment2.js"></script>
 </body>
 </html>
